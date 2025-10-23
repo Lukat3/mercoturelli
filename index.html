@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Marco Antonio de Morais Turelli | Advocacia Previdenciária</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- 1. Configurações Globais e Variáveis --- */
+        :root {
+            --primary-blue: #0a2342; /* Azul escuro principal */
+            --secondary-gold: #d4af37; /* Dourado para detalhes */
+            --text-light: #f4f4f4; /* Texto claro (para fundos escuros) */
+            --text-dark: #333333; /* Texto escuro (para fundos claros) */
+            --background-light: #ffffff; /* Fundo claro (seções) */
+            --background-medium: #f9f9f9; /* Fundo levemente cinza */
+            --whatsapp-green: #25D366;
+            --border-color: #e0e0e0;
+            
+            /* Tipografia */
+            --font-heading: 'Merriweather', 'Georgia', serif;
+            --font-body: 'Open Sans', 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--background-light);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Linha dourada decorativa abaixo dos títulos */
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-gold);
+            margin: 0.5rem auto 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        a {
+            color: var(--secondary-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #b8860b; /* Dourado mais escuro */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* --- 2. Botões --- */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px; /* Bordas arredondadas */
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-gold);
+            color: var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: #b8860b;
+            color: var(--background-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #ffffff;
+            font-size: 1rem;
+            padding: 0.9rem 2rem;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp i {
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        /* --- 9. Botão Flutuante (WhatsApp) --- */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            
+            /* ESTILOS INICIAIS (ESCONDIDO) */
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.8);
+            transition: all 0.4s ease-in-out;
+        }
+
+        .floating-whatsapp.show {
+            /* ESTILOS VISÍVEIS */
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+        }
+
+
+        /* --- 3. Cabeçalho (Header) e Navegação --- */
+        .header {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--secondary-gold);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary-gold);
+            border-bottom: 2px solid var(--secondary-gold);
+        }
+
+        /* Menu Hambúrguer (Mobile) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* --- 4. Seção Principal (Hero) --- */
+        .hero {
+            /* Imagem de fundo e overlay */
+            background: linear-gradient(rgba(10, 35, 66, 0.85), rgba(10, 35, 66, 0.85)), url('https://images.unsplash.com/photo-1589578228253-b093396b014f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjUyOXwwfDF8c2VhcmNofDE4fHxqdXN0aWNlJTIwZGFya3x8fHwxNzI5MTM5NTYwfDA&ixlib=rb-4.0.3&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efeito Parallax */
+            color: var(--text-light);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: var(--secondary-gold);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: rgba(244, 244, 244, 0.9);
+        }
+
+        /* --- 5. Áreas de Atuação (Serviços) --- */
+        #atuacao {
+            background-color: var(--background-medium);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--background-light);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary-gold);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* --- 6. Atendimento e Alcance --- */
+        #alcance {
+            background-color: var(--background-light);
+        }
+        
+        .coverage-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .coverage-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .coverage-areas h3 {
+            color: var(--secondary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .coverage-areas p {
+             margin-bottom: 1.5rem;
+        }
+
+        .online-service {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .online-service h4 {
+            color: var(--secondary-gold);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .online-service p {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        /* --- ESTILOS DO ACCORDION E LINK DA MATRIZ EM #ALCANCE --- */
+        
+        /* Estilo do Link da Matriz (para parecer um botão) */
+        #alcance .matriz-link {
+            border: 2px solid var(--primary-blue); /* Destaque */
+            background-color: #f0f8ff; /* Fundo azul claro */
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            overflow: hidden; 
+        }
+        
+        #alcance .accordion-btn-link {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 1.2rem 1.5rem;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            text-decoration: none; /* Remove underline */
+            font-weight: 700; /* Destaque */
+        }
+        
+        #alcance .accordion-btn-link:hover {
+            background-color: var(--background-medium);
+            color: var(--secondary-gold);
+        }
+
+        #alcance .accordion-btn-link i {
+            color: var(--primary-blue);
+            transition: color 0.3s ease;
+        }
+        #alcance .accordion-btn-link:hover i {
+            color: var(--secondary-gold);
+        }
+
+        /* Estilo dos outros itens do Accordion */
+        #alcance .accordion-item {
+            border: 1px solid var(--border-color);
+            background-color: var(--background-light);
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            overflow: hidden; /* Garante que o radius funcione */
+        }
+
+        #alcance .accordion-btn {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 1.2rem 1.5rem;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        #alcance .accordion-btn:hover {
+            background-color: var(--background-medium);
+        }
+
+        #alcance .accordion-btn i {
+            color: var(--primary-blue);
+            transition: transform 0.3s ease;
+        }
+
+        #alcance .accordion-btn.active {
+            color: var(--secondary-gold);
+            background-color: #fdfdfd;
+        }
+
+        #alcance .accordion-btn.active i {
+            transform: rotate(180deg);
+            color: var(--secondary-gold);
+        }
+
+        #alcance .accordion-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background-color: var(--background-medium);
+            border-top: 1px solid var(--border-color);
+        }
+
+        #alcance .panel-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 1.5rem 2rem 2rem 2rem;
+        }
+
+        #alcance .panel-content p {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            color: var(--text-dark);
+        }
+
+        #alcance .panel-content i {
+            color: var(--primary-blue);
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        #alcance .panel-content .panel-map iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 5px;
+        }
+
+        /* --- 7. Seção de Contato Rápido --- */
+        #contato {
+            background-color: var(--background-medium);
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 5px rgba(10, 35, 66, 0.2);
+        }
+
+        .contact-info {
+            background: var(--primary-blue);
+            color: var(--text-light);
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            color: var(--secondary-gold);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info .btn-whatsapp {
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info .email-info {
+            font-size: 1rem;
+        }
+        
+        .contact-info .email-info i {
+            color: var(--secondary-gold);
+            margin-right: 10px;
+        }
+
+        /* --- 8. Rodapé (Footer) --- */
+        .footer {
+            background-color: #05142a; /* Azul ainda mais escuro */
+            color: rgba(244, 244, 244, 0.7);
+            padding-top: 4rem;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-top {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-specialty {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--secondary-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-description {
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* Endereço Principal (Matriz) */
+        #enderecos {
+            /* Garantir que o scroll até essa seção seja preciso */
+            scroll-margin-top: 100px; 
+        }
+
+        .main-address {
+            background: var(--background-light);
+            color: var(--text-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .main-address-info {
+            padding: 2.5rem;
+        }
+
+        .main-address-info h3 {
+            color: var(--secondary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .main-address-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .main-address-info i {
+            color: var(--primary-blue);
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-address-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: 0;
+        }
+        
+        /* Rodapé - Redes Sociais e Copyright */
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.8rem;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-gold);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+        }
+        
+        .copyright a {
+            font-weight: 600;
+        }
+        
+        /* --- 10. Responsividade --- */
+        
+        /* Tablets e Telas Menores */
+        @media (max-width: 992px) {
+            .container, .footer-container {
+                width: 90%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .coverage-content, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-address {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-address-map iframe {
+                min-height: 300px;
+            }
+            
+            #alcance .panel-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Celulares */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+            
+            /* Navegação Mobile */
+            .nav-links {
+                position: fixed;
+                top: 70px; /* Altura do header */
+                right: 0;
+                width: 70%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                background-color: var(--primary-blue);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero {
+                min-height: 70vh;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            .btn-whatsapp {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            section, .container {
+                padding: 3rem 0;
+            }
+            
+            .contact-info {
+                padding: 2rem;
+            }
+            
+            .footer-top {
+                margin-bottom: 2rem;
+            }
+
+            .main-address-info {
+                padding: 2rem;
+            }
+            
+            #alcance .panel-content {
+                padding: 1.5rem;
+            }
+
+            /* Botão flutuante menor em mobile */
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#inicio" class="logo">
+            Dr. Marco Antonio de M. Turelli
+            <span>Advocacia Previdenciária</span>
+        </a>
+        <nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#atuacao">Áreas de Atuação</a></li>
+                <li><a href="#alcance">Atendimento</a></li>
+                <li><a href="#enderecos">Endereço Matriz</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <main>
+
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1>Especialista em Benefícios Previdenciários</h1>
+                <p>Orientação e defesa responsável dos direitos previdenciários no INSS. Atendimento online em todo o estado de São Paulo e, conforme disponibilidade, presencial nas cidades indicadas neste site.</p>
+                <a href="https://wa.me/5515997123229?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20assuntos%20previdenci%C3%A1rios." target="_blank" class="btn btn-whatsapp" id="hero-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Fale com o Advogado
+                </a>
+            </div>
+        </section>
+
+        <section id="atuacao">
+            <div class="container">
+                <h2>Soluções Jurídicas em Direito Previdenciário</h2>
+                <div class="services-grid">
+                    
+                    <div class="service-card">
+                        <i class="fas fa-file-signature"></i>
+                        <h3>Concessão e Restabelecimento</h3>
+                        <p>Atuação para garantir a concessão inicial ou o restabelecimento de benefícios indevidamente cessados.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Revisão de Aposentadorias</h3>
+                        <p>Análise e recálculo de benefícios para garantir que você esteja recebendo o valor correto.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-user-clock"></i>
+                        <h3>Aposentadorias</h3>
+                        <p>Por Idade, Tempo de Contribuição, Especial (atividades insalubres) e da Pessoa com Deficiência.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Auxílios por Incapacidade</h3>
+                        <p>Auxílio-Doença (Incapacidade Temporária) e Aposentadoria por Incapacidade Permanente (Invalidez).</p>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Pensão por Morte</h3>
+                        <p>Orientação e requerimento da pensão para dependentes de segurados falecidos.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <i class="fas fa-baby"></i>
+                        <h3>Salário-Maternidade</h3>
+                        <p>Assessoria para garantir o benefício durante o período de afastamento por nascimento ou adoção.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h3>Benefício Assistencial (BPC/LOAS)</h3>
+                        <p>Apoio na solicitação do benefício para idosos e pessoas com deficiência em situação de vulnerabilidade.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="alcance">
+            <div class="container">
+                <h2>Atendimento Jurídico Acessível e Eficiente</h2>
+                <div class="coverage-content">
+                    <div class="coverage-text">
+                        <p>Com um foco em atendimento responsável e eficiente, buscamos a melhor solução para cada caso, seja de forma presencial em nossos escritórios ou de maneira digital.</p>
+                        <p>Entendemos a urgência das questões previdenciárias e oferecemos canais de comunicação diretos e claros para agilizar seu processo e tirar todas as suas dúvidas.</p>
+                        
+                        <div class="online-service">
+                            <h4><i class="fas fa-desktop"></i> Atendimento Online Completo</h4>
+                            <p>Análise de documentos, consultas e acompanhamento processual de forma 100% digital para todo o Estado de São Paulo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="coverage-areas">
+                        <h3>Atendimento Presencial em SP</h3>
+                        <p>Escritórios estrategicamente localizados para melhor atendê-lo:</p>
+                        
+                        <div class="matriz-link">
+                            <a href="#enderecos" class="accordion-btn-link">
+                                <i class="fas fa-star" style="color: var(--secondary-gold); margin-right: 10px;"></i>
+                                Angatuba - SP (Matriz)
+                                <i class="fas fa-arrow-circle-down"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Campina do Monte Alegre -->
+						<div class="accordion-item">
+							<button class="accordion-btn">
+								Campina do M. Alegre - SP
+								<i class="fas fa-chevron-down"></i>
+							</button>
+							<div class="accordion-panel">
+								<div class="panel-content">
+									<div class="panel-info">
+										<p><i class="fas fa-road"></i> Rua Rocha Miranda, n°330 B - Centro</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99754-1980</p>
+									</div>
+									<div class="panel-map">
+										<iframe src="https://www.google.com/maps?q=Rua+Rocha+Miranda,+330B+-+Centro,+Campina+do+Monte+Alegre,+SP&hl=pt-BR&z=17&output=embed" loading="lazy"></iframe>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<!-- Itapetininga -->
+						<div class="accordion-item">
+							<button class="accordion-btn">
+								Itapetininga - SP
+								<i class="fas fa-chevron-down"></i>
+							</button>
+							<div class="accordion-panel">
+								<div class="panel-content">
+									<div class="panel-info">
+										<p><i class="fas fa-road"></i> Rua Cel. Pedro Dias Batista, 1303 - Centro</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99752-7682</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99822-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99712-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99686-1213</p>
+									</div>
+									<div class="panel-map">
+										<iframe src="https://www.google.com/maps?q=Rua+Cel.+Pedro+Dias+Batista,+1303,+Centro,+Itapetininga,+SP&hl=pt-BR&z=17&output=embed" loading="lazy"></iframe>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<!-- Tatuí -->
+						<div class="accordion-item">
+							<button class="accordion-btn">
+								Tatuí - SP
+								<i class="fas fa-chevron-down"></i>
+							</button>
+							<div class="accordion-panel">
+								<div class="panel-content">
+									<div class="panel-info">
+										<p><i class="fas fa-road"></i> Rua 15 de Novembro, 808 - Centro</p>
+										<p><i class="fas fa-phone-alt"></i> (15) 3305-4053</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99688-4053</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99822-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99712-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99686-1213</p>
+									</div>
+									<div class="panel-map">
+										<iframe src="https://www.google.com/maps?q=Rua+15+de+Novembro,+808,+Centro,+Tatuí,+SP&hl=pt-BR&z=17&output=embed" loading="lazy"></iframe>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<!-- Cerquilho -->
+						<div class="accordion-item">
+							<button class="accordion-btn">
+								Cerquilho - SP
+								<i class="fas fa-chevron-down"></i>
+							</button>
+							<div class="accordion-panel">
+								<div class="panel-content">
+									<div class="panel-info">
+										<p><i class="fas fa-road"></i> Praça Pio X, 02 - Sala 05 (ao lado da Vivo) - Centro</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99822-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99712-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99686-1213</p>
+									</div>
+									<div class="panel-map">
+										<iframe src="https://www.google.com/maps?q=R.+Luiz+Gaiotto,+29+-+Centro,+Cerquilho+-+SP&hl=pt-BR&z=17&output=embed" loading="lazy"></iframe>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<!-- Laranjal Paulista -->
+						<div class="accordion-item">
+							<button class="accordion-btn">
+								Laranjal Paulista - SP
+								<i class="fas fa-chevron-down"></i>
+							</button>
+							<div class="accordion-panel">
+								<div class="panel-content">
+									<div class="panel-info">
+										<p><i class="fas fa-road"></i> Rua Barão do Rio Branco, 266 - Centro</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99809-6030</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99822-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99712-3229</p>
+										<p><i class="fab fa-whatsapp"></i> (15) 99686-1213</p>
+									</div>
+									<div class="panel-map">
+										<iframe src="https://www.google.com/maps?q=Rua+Barão+do+Rio+Branco,+266,+Centro,+Laranjal+Paulista,+SP&hl=pt-BR&z=17&output=embed" loading="lazy"></iframe>
+									</div>
+								</div>
+							</div>
+						</div>
+		</section>
+
+        <section id="contato">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <div class="contact-wrapper">
+                    
+                    <form class="contact-form" action="mailto:maturelli@gmail.com" method="post" enctype="text/plain">
+                        <h3>Envie sua Dúvida</h3>
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" name="Nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Seu E-mail</label>
+                            <input type="email" id="email" name="Email" required>
+                        </div>
+                         <div class="form-group">
+                            <label for="phone">Telefone / WhatsApp</label>
+                            <input type="tel" id="phone" name="Telefone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Descreva seu caso</label>
+                            <textarea id="message" name="Mensagem" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                    </form>
+
+                    <div class="contact-info">
+                        <h3>Contato Direto</h3>
+                        <p>Prefere agilidade? Envie uma mensagem diretamente pelo botão flutuante do WhatsApp para uma análise preliminar do seu caso.</p>
+                        <p class="email-info">
+                            <i class="fas fa-envelope"></i>
+                            <strong>E-mail:</strong> maturelli@gmail.com
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="enderecos" class="footer">
+        <div class="footer-container">
+
+            <div class="footer-top">
+                <div class="footer-logo">Dr. Marco Antonio de M. Turelli</div>
+                <div class="footer-specialty">Advocacia Previdenciária</div>
+                <p class="footer-description">Aposentadorias e Benefícios de um Modo Geral</p>
+            </div>
+
+            <div class="main-address">
+                <div class="main-address-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Escritório Matriz (Angatuba-SP)</h3>
+                    <p>
+                        <i class="fas fa-road"></i>
+                        Rua Francisco Turelli, 585 - Centro
+                    </p>
+                    <p>
+                        <i class="fas fa-phone-alt"></i>
+                        (15) 3255-1617
+                    </p>
+                    <p>
+                        <i class="fab fa-whatsapp"></i>
+                        (15) 99740-0050
+                    </p>
+                    <p>
+                        <i class="fas fa-mobile-alt"></i>
+                        (15) 99740-0050
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        maturelli@gmail.com
+                    </p>
+                </div>
+                <div class="main-address-map">
+                    <iframe src="https://maps.google.com/maps?q=Rua+Francisco+Turelli,+585+-+Angatuba&hl=pt-BR&z=15&output=embed" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="https://www.instagram.com/adv.turelli.rodrigues/" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/61552969340943/" target="_blank" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+                <p class="copyright">
+                    © 2024 Dr. Marco Antonio de Morais Turelli. Todos os direitos reservados.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5515997123229?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20assuntos%20previdenci%C3%A1rios." target="_blank" class="floating-whatsapp" id="floating-whatsapp-btn" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- 1. Menu Mobile (Hambúrguer) ---
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // --- 2. Accordion (Endereços) ---
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Fecha todos os outros painéis abertos
+                accordionBtns.forEach(otherBtn => {
+                    if (otherBtn !== this && otherBtn.classList.contains('active')) {
+                        otherBtn.classList.remove('active');
+                        otherBtn.nextElementSibling.style.maxHeight = null;
+                    }
+                });
+
+                // Abre ou fecha o painel clicado
+                this.classList.toggle('active');
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        });
+
+        // --- 3. Lógica do Botão Flutuante (Visibility on Scroll) ---
+        const heroWhatsappBtn = document.getElementById('hero-whatsapp-btn');
+        const floatingWhatsappBtn = document.getElementById('floating-whatsapp-btn');
+        
+        // Se o botão principal não existir (por algum motivo), a lógica não prossegue
+        if (heroWhatsappBtn && floatingWhatsappBtn) {
+            
+            // Cria uma nova instância do Intersection Observer
+            // Este observador verifica se o elemento (heroWhatsappBtn) está visível na tela
+            const observer = new IntersectionObserver(entries => {
+                // entries é um array de todos os elementos que o observer está monitorando.
+                // Como estamos monitorando apenas um (heroWhatsappBtn), pegamos o primeiro (entries[0]).
+                const entry = entries[0];
+                
+                // A propriedade 'isIntersecting' é 'true' se o elemento estiver visível (ou intersectando a viewport)
+                if (entry.isIntersecting) {
+                    // Se o botão principal estiver visível, ESCONDE o flutuante
+                    floatingWhatsappBtn.classList.remove('show');
+                } else {
+                    // Se o botão principal saiu da tela, MOSTRA o flutuante
+                    floatingWhatsappBtn.classList.add('show');
+                }
+            }, {
+                // options: rootMargin define a margem ao redor da viewport.
+                // Usamos '0px' para o observador disparar exatamente quando o botão sair.
+                rootMargin: '0px', 
+                // threshold: 0.0 significa que a callback será executada assim que 0% do elemento estiver visível.
+                threshold: 0.0
+            });
+
+            // Começa a observar o botão principal da seção Hero
+            observer.observe(heroWhatsappBtn);
+        }
+
+    </script>
+
+</body>
+</html>
